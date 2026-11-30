@@ -1,0 +1,91 @@
+# week 9 — deposit
+# NETWORK: LOCALNET (solana-test-validator, RPC http://127.0.0.1:8999) — НЕ devnet
+# program: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+# generated: 2026-11-17T17:56:04Z
+
+== raw output: logs/week9-deploy.txt
+Program Id: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+
+      SIG program_upgrade_deposit        3FYAwJFcGdaMF32hxrW2LrNf3qEjRWbJoy4xhpzqX5QgZ1YDPL7VUtUNSb6oYXLdjVzKDUSJGhMiT97Sco9pzS3v
+
+
+== raw output: logs/week9-test.txt
+
+
+  week 9: deposit (localnet)
+      underlying mint                    6y2wczrV5RhrztxLEXCgckWzo6PPsTASFaAZtosYm6H6
+      vault PDA                          BVLXo4mVe8YYF1PEkMMGtVqHsYdAYDbv5VwPw4ZiX3y6
+      SIG initialize_vault               2iUBTkauvgyhCNLroJZ4tWeVAaWNGoqZgLqeWTzMALejAuLdEooaWHsn5BjyJBQR9JaeNRCo2Svh6sBekVfJGjBp
+      SIG deposit_A_1000                 3H4a1kTHzTazBD1conYDAyC644LTJMSjyaZzuCuGF5NRCUfzhntH5bmQQx1sgJm4mrULkgfdzt2aXhgQLX9yeRiN
+      user A shares                      1000000000
+    ✔ first deposit mints shares 1:1 (1869ms)
+      SIG deposit_B_500                  ZtEULLL5UDNzD8TF6sv9roW9BsSFRnqqPPdDowUj2CY7Rg82bijD1Gw6jGm1nyBJpwy4TN26gWUhfKGSPDqKnsE
+      user B shares                      500000000
+      vault.total_deposited              1500000000
+    ✔ second deposit uses amount * total_shares / total_deposited (1929ms)
+      deposit 0                          rejected: ZeroAmount
+    ✔ rejects zero amount with ZeroAmount (1487ms)
+      deposit > balance                  rejected: insufficient funds
+    ✔ rejects deposit larger than balance (token program error) (1411ms)
+      deposit from foreign ATA           rejected: ConstraintTokenOwner
+    ✔ rejects deposit from someone else's token account (2400ms)
+
+
+  5 passing (10s)
+
+
+== raw output: logs/week9-rust-unit.txt
+test tests::first_deposit_is_one_to_one ... ok
+test tests::huge_values_do_not_overflow_u128 ... ok
+test tests::proportional_and_rounds_down ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+== solana confirm (every SIG)
+program_upgrade_deposit          3FYAwJFcGdaMF32hxrW2LrNf3qEjRWbJoy4xhpzqX5QgZ1YDPL7VUtUNSb6oYXLdjVzKDUSJGhMiT97Sco9pzS3v   Finalized
+initialize_vault                 2iUBTkauvgyhCNLroJZ4tWeVAaWNGoqZgLqeWTzMALejAuLdEooaWHsn5BjyJBQR9JaeNRCo2Svh6sBekVfJGjBp   Finalized
+deposit_A_1000                   3H4a1kTHzTazBD1conYDAyC644LTJMSjyaZzuCuGF5NRCUfzhntH5bmQQx1sgJm4mrULkgfdzt2aXhgQLX9yeRiN   Confirmed
+deposit_B_500                    ZtEULLL5UDNzD8TF6sv9roW9BsSFRnqqPPdDowUj2CY7Rg82bijD1Gw6jGm1nyBJpwy4TN26gWUhfKGSPDqKnsE    Confirmed
+
+== solana confirm -v 3FYAwJFcGdaMF32hxrW2LrNf3qEjRWbJoy4xhpzqX5QgZ1YDPL7VUtUNSb6oYXLdjVzKDUSJGhMiT97Sco9pzS3v
+RPC URL: http://127.0.0.1:8999
+Default Signer Path: /Users/valentin/solana-builders-3/keys/main.json
+Commitment: confirmed
+
+Transaction executed in slot 2564:
+  Block Time: 2026-11-17T22:55:38+05:00
+  Version: legacy
+  Recent Blockhash: 8oDSTTNcWWCEB2QDBRt8Yf7tzZ35nY9w2kPFaYJhPMLa
+  Signature 0: 3FYAwJFcGdaMF32hxrW2LrNf3qEjRWbJoy4xhpzqX5QgZ1YDPL7VUtUNSb6oYXLdjVzKDUSJGhMiT97Sco9pzS3v
+  Account 0: srw- DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (fee payer)
+  Account 1: -rw- 4yNKcaWK3vLDwwGgbUwwu78kRCduUXtEs7kdE6fR7kZ9
+  Account 2: -rw- 5VVNa8i7pZkpKmgNdZp21cgBjeSM84XWap8ibWVsXtfV
+  Account 3: -rw- EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+  Account 4: -r-x BPFLoaderUpgradeab1e11111111111111111111111
+  Account 5: -r-- SysvarC1ock11111111111111111111111111111111
+  Account 6: -r-- SysvarRent111111111111111111111111111111111
+  Instruction 0
+    Program:   BPFLoaderUpgradeab1e11111111111111111111111 (4)
+    Account 0: 5VVNa8i7pZkpKmgNdZp21cgBjeSM84XWap8ibWVsXtfV (2)
+    Account 1: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs (3)
+    Account 2: 4yNKcaWK3vLDwwGgbUwwu78kRCduUXtEs7kdE6fR7kZ9 (1)
+    Account 3: DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (0)
+    Account 4: SysvarRent111111111111111111111111111111111 (6)
+    Account 5: SysvarC1ock11111111111111111111111111111111 (5)
+    Account 6: DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (0)
+    Data: [3, 0, 0, 0]
+  Status: Ok
+    Fee: ◎0.000005
+    Account 0 balance: ◎500000095.525375128 -> ◎500000097.164345682
+    Account 1 balance: ◎1.6389756 -> ◎0
+    Account 2 balance: ◎1.6389756
+    Account 3 balance: ◎0.00114144
+    Account 4 balance: ◎0.000000001
+    Account 5 balance: ◎0.00116928
+    Account 6 balance: ◎0.0010092
+  Compute Units Consumed: 2370
+  Log Messages:
+    Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]
+    Upgraded program EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+    Program BPFLoaderUpgradeab1e11111111111111111111111 success
+
+Finalized

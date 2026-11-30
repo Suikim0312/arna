@@ -1,0 +1,107 @@
+# week 8 — skeleton: initialize_vault
+# NETWORK: LOCALNET (solana-test-validator, RPC http://127.0.0.1:8999) — НЕ devnet
+# program: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+# generated: 2026-11-17T17:54:00Z
+
+== raw output: logs/week8-deploy.txt
+Warning: 'anchor deploy' is deprecated. Use 'anchor program deploy' instead.
+Deploying cluster: http://127.0.0.1:8999
+Upgrade authority: /Users/valentin/solana-builders-3/keys/main.json
+Deploying program "liquidity_vault"...
+Program path: /Users/valentin/solana-builders-3/vault/target/deploy/liquidity_vault.so...
+Program ID: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+Skipping IDL deployment on localnet
+Deploy success
+      SIG program_deploy        5pdtKzzX7PEonEDtpzpW5kCBZzW9NtxWM3dMu2FqTyXmCdDtHzfme4dZzdnBLPVsci1ezeNKpFy9tp8GA3ZQEPVb
+
+Program Id: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+Owner: BPFLoaderUpgradeab1e11111111111111111111111
+ProgramData Address: 5VVNa8i7pZkpKmgNdZp21cgBjeSM84XWap8ibWVsXtfV
+Authority: DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc
+Last Deployed In Slot: 2267
+Data Length: 169096 (0x29488) bytes
+Balance: 1.17811224 SOL
+
+
+== raw output: logs/week8-test.txt
+
+
+  week 8: initialize_vault (localnet)
+      RPC                                http://127.0.0.1:8999
+      program                            EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+      underlying mint                    ExD8ynsVEhqy2YgDQXSaSSSe6jmRze6ZVr3DGDk9GZ4Y
+      SIG initialize_vault               5kTqLriYrt6kXHqwx5U3RA1xaN2jUQiHZunZhNBFHKXwJPdspsJd65nzSDCjzM7kCMjfMkR5BAEeSnUgGwphChuE
+      vault PDA                          CFSF9TSaLP275foi3RGEArYYSkq3nLqi83JhFuyxEtJa
+      share mint PDA                     2JXhPgFAL94SoGKkSUEtySc3fkLg6pRFpGHap9RQR1VY
+      vault ATA                          5zJcBy8k27RcqLsSKZeWDMeFWYWZQs96XcK2PxrE2EnP
+      vault.bump / share_bump            254 / 255
+      share mint authority               CFSF9TSaLP275foi3RGEArYYSkq3nLqi83JhFuyxEtJa
+      vault ATA owner                    CFSF9TSaLP275foi3RGEArYYSkq3nLqi83JhFuyxEtJa
+    ✔ creates Vault PDA, share mint (authority = PDA) and vault ATA (834ms)
+      re-init same mint                  rejected (account already in use)
+    ✔ rejects second initialize for the same mint (1012ms)
+
+
+  2 passing (2s)
+
+
+== solana confirm (every SIG)
+program_deploy          5pdtKzzX7PEonEDtpzpW5kCBZzW9NtxWM3dMu2FqTyXmCdDtHzfme4dZzdnBLPVsci1ezeNKpFy9tp8GA3ZQEPVb   Finalized
+initialize_vault                 5kTqLriYrt6kXHqwx5U3RA1xaN2jUQiHZunZhNBFHKXwJPdspsJd65nzSDCjzM7kCMjfMkR5BAEeSnUgGwphChuE   Finalized
+
+== solana confirm -v 5pdtKzzX7PEonEDtpzpW5kCBZzW9NtxWM3dMu2FqTyXmCdDtHzfme4dZzdnBLPVsci1ezeNKpFy9tp8GA3ZQEPVb
+RPC URL: http://127.0.0.1:8999
+Default Signer Path: /Users/valentin/solana-builders-3/keys/main.json
+Commitment: confirmed
+
+Transaction executed in slot 2267:
+  Block Time: 2026-11-17T22:53:10+05:00
+  Version: legacy
+  Recent Blockhash: BAWqATtvYtaFX2FuL5ks1teLVQ13iB7UrigNoEKK3Eg3
+  Signature 0: 5pdtKzzX7PEonEDtpzpW5kCBZzW9NtxWM3dMu2FqTyXmCdDtHzfme4dZzdnBLPVsci1ezeNKpFy9tp8GA3ZQEPVb
+  Signature 1: 3nfcTBCpJipbWHFxBvt5QEjmMXe25xcc3x3zRvF8tyVuXNsTo6zBbzmoedgvTcZEB8EFTSpRDx8C25xhxtRqKDUk
+  Account 0: srw- DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (fee payer)
+  Account 1: srw- EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+  Account 2: -rw- 5VVNa8i7pZkpKmgNdZp21cgBjeSM84XWap8ibWVsXtfV
+  Account 3: -rw- 9Np344XxjhyFhXFYYduGMG5DSispeBjb6WvDKTrQHjAy
+  Account 4: -r-x 11111111111111111111111111111111
+  Account 5: -r-x BPFLoaderUpgradeab1e11111111111111111111111
+  Account 6: -r-- SysvarC1ock11111111111111111111111111111111
+  Account 7: -r-- SysvarRent111111111111111111111111111111111
+  Instruction 0
+    Program:   11111111111111111111111111111111 (4)
+    Account 0: DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (0)
+    Account 1: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs (1)
+    CreateAccount { lamports: 1141440, space: 36, owner: BPFLoaderUpgradeab1e11111111111111111111111 }
+  Instruction 1
+    Program:   BPFLoaderUpgradeab1e11111111111111111111111 (5)
+    Account 0: DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (0)
+    Account 1: 5VVNa8i7pZkpKmgNdZp21cgBjeSM84XWap8ibWVsXtfV (2)
+    Account 2: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs (1)
+    Account 3: 9Np344XxjhyFhXFYYduGMG5DSispeBjb6WvDKTrQHjAy (3)
+    Account 4: SysvarRent111111111111111111111111111111111 (7)
+    Account 5: SysvarC1ock11111111111111111111111111111111 (6)
+    Account 6: 11111111111111111111111111111111 (4)
+    Account 7: DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (0)
+    Data: [2, 0, 0, 0, 136, 148, 2, 0, 0, 0, 0, 0]
+  Status: Ok
+    Fee: ◎0.00001
+    Account 0 balance: ◎500000097.640919745 -> ◎500000097.639712632
+    Account 1 balance: ◎0 -> ◎0.00114144
+    Account 2 balance: ◎0 -> ◎1.17811224
+    Account 3 balance: ◎1.17805656 -> ◎0
+    Account 4 balance: ◎0.000000001
+    Account 5 balance: ◎0.000000001
+    Account 6 balance: ◎0.00116928
+    Account 7 balance: ◎0.0010092
+  Compute Units Consumed: 2670
+  Log Messages:
+    Program 11111111111111111111111111111111 invoke [1]
+    Program 11111111111111111111111111111111 success
+    Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Deployed program EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+    Program BPFLoaderUpgradeab1e11111111111111111111111 success
+
+Finalized

@@ -1,0 +1,122 @@
+# week 10 — withdraw via CPI (burn + invoke_signed)
+# NETWORK: LOCALNET (solana-test-validator, RPC http://127.0.0.1:8999) — НЕ devnet
+# program: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+# generated: 2026-11-17T17:59:29Z
+
+== raw output: logs/week10-deploy.txt
+Program Id: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+
+      SIG program_upgrade_withdraw       2C6R4rKtfuiqaUp8wMv2krbDN57TSFwFfoJMB1iqTKCrtQbSWx3tQxqPjKw83AjLB5PxVvNy8yUQQ9CJgKxNZnR
+
+
+== raw output: logs/week10-test.txt
+
+
+  week 9: deposit (localnet)
+      underlying mint                    28roKXPgb8rU8EoGX7fDM4ex1RXKxSFhck4LNfRun6fq
+      vault PDA                          FeUmjHkD9yidGZWpb2mXBuPv6Q3WMakBJB7FPcJhCgvF
+      SIG initialize_vault               aGQqSUPrbZgvMP79HhyPzfataN7XwbvdWSyQaF4tNFtQQ1x62njMEHWDzWcDrztiRH8SyeovT1K6WksfoDZBGe1
+      SIG deposit_A_1000                 5ViHoVW9NWNqQX1UQ4DTNG4khUXMUnw93fcDCtdvBMNpoKbodqBeivuWQDukNw4ebbGNhESo4qppATuTNtWgsWBA
+      user A shares                      1000000000
+    ✔ first deposit mints shares 1:1 (1898ms)
+      SIG deposit_B_500                  4H2Q79CL6ci4kVodqZJWK7kCNaKsq3cHbhvakAq7CLx7kfD3sY6EbvhkHWoFH1QPeZbxLKrHPbFWoDXg4WjKvaJd
+      user B shares                      500000000
+      vault.total_deposited              1500000000
+    ✔ second deposit uses amount * total_shares / total_deposited (1853ms)
+      deposit 0                          rejected: ZeroAmount
+    ✔ rejects zero amount with ZeroAmount (1439ms)
+      deposit > balance                  rejected: insufficient funds
+    ✔ rejects deposit larger than balance (token program error) (1444ms)
+      deposit from foreign ATA           rejected: ConstraintTokenOwner
+    ✔ rejects deposit from someone else's token account (2366ms)
+
+  week 10: withdraw via CPI with PDA signer (localnet)
+      SIG initialize_vault               3qKDYxMU8SmvQTcpN8WXsh1BDq3vBFBkwgBxNYMTTD95qPrhqudsjBFGB5A2AfGhGFv9qurxVi65Lrdwyp6Lifvr
+      underlying mint                    GSJCQKMcuxYFCod51cX3fG3PLHooLgNRB6enULLNNZ7b
+      vault PDA                          2WSVFfWizE1qc3fCNR73e7faCEKjQ8bT3L9pWkZ9DifZ
+      SIG deposit_A_1000                 2XjvANrer9qy8RKSj1JDn6GEC8bFEdALJHLaV24f4qht5f9oGvekVYG8YHie5Dh5JpzexbqJwRZ5RCQHix6Yi6WJ
+      SIG deposit_B_400                  5Ref6jaajd6w1T3er9KoTjDpj3zofjFp1c7fZEN7shvrMEutnUk5vLaxCrhAzbokjuq6VN5T7dEvyStueotTaRJk
+      SIG withdraw_A_partial_300         2NYwUaHvF434jntua6Bz4bAorDZy7JDHr13RQb2ReEgrRDhYZ1pnvWiMFnLB8CEnmKsABUjqfAdm81FX95rB36fb
+      A tokens / shares                  300000000 / 700000000
+      vault ATA balance                  1100000000
+    ✔ partial withdraw: A burns 300 shares and gets 300 tokens back (528ms)
+      SIG withdraw_B_full_400            Pxona7PS5Kj4JGoXEfAH9Wy8HaWjU9QNbKEaFcD74MwexCZnZ9YhNRVTN677QFrFwJcyNNk56BSX3xek3yXSNKz
+      B tokens / shares                  400000000 / 0
+      share supply                       700000000
+    ✔ full withdraw: B burns all 400 shares (434ms)
+      B withdraws with A's shares        rejected: ConstraintTokenOwner
+    ✔ foreign user cannot burn someone else's shares
+      A withdraws 701 (has 700)          rejected: InsufficientShares
+    ✔ cannot withdraw more shares than owned
+      withdraw 0                         rejected: ZeroAmount
+    ✔ zero withdraw is rejected
+      SIG withdraw_A_rest_700            5hVUqSayeMgkauCjvnHEs9tn7q8Y391erYNfQNbVWG26exwiDEpQEeU4nGiXAxBF8Yd8wmgSRoi4HLM8RMCctxKh
+      vault ATA / total_deposited        0 / 0
+    ✔ A withdraws the rest -> vault empty (487ms)
+
+
+  11 passing (16s)
+
+
+== raw output: logs/week10-rust-unit.txt
+test tests::first_deposit_is_one_to_one ... ok
+test tests::huge_values_do_not_overflow_u128 ... ok
+test tests::proportional_and_rounds_down ... ok
+test tests::withdraw_amount_rounds_down ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+== solana confirm (every SIG)
+program_upgrade_withdraw         2C6R4rKtfuiqaUp8wMv2krbDN57TSFwFfoJMB1iqTKCrtQbSWx3tQxqPjKw83AjLB5PxVvNy8yUQQ9CJgKxNZnR    Finalized
+initialize_vault                 aGQqSUPrbZgvMP79HhyPzfataN7XwbvdWSyQaF4tNFtQQ1x62njMEHWDzWcDrztiRH8SyeovT1K6WksfoDZBGe1    Finalized
+deposit_A_1000                   5ViHoVW9NWNqQX1UQ4DTNG4khUXMUnw93fcDCtdvBMNpoKbodqBeivuWQDukNw4ebbGNhESo4qppATuTNtWgsWBA   Finalized
+deposit_B_500                    4H2Q79CL6ci4kVodqZJWK7kCNaKsq3cHbhvakAq7CLx7kfD3sY6EbvhkHWoFH1QPeZbxLKrHPbFWoDXg4WjKvaJd   Finalized
+initialize_vault                 3qKDYxMU8SmvQTcpN8WXsh1BDq3vBFBkwgBxNYMTTD95qPrhqudsjBFGB5A2AfGhGFv9qurxVi65Lrdwyp6Lifvr   Finalized
+deposit_A_1000                   2XjvANrer9qy8RKSj1JDn6GEC8bFEdALJHLaV24f4qht5f9oGvekVYG8YHie5Dh5JpzexbqJwRZ5RCQHix6Yi6WJ   Finalized
+deposit_B_400                    5Ref6jaajd6w1T3er9KoTjDpj3zofjFp1c7fZEN7shvrMEutnUk5vLaxCrhAzbokjuq6VN5T7dEvyStueotTaRJk   Finalized
+withdraw_A_partial_300           2NYwUaHvF434jntua6Bz4bAorDZy7JDHr13RQb2ReEgrRDhYZ1pnvWiMFnLB8CEnmKsABUjqfAdm81FX95rB36fb   Finalized
+withdraw_B_full_400              Pxona7PS5Kj4JGoXEfAH9Wy8HaWjU9QNbKEaFcD74MwexCZnZ9YhNRVTN677QFrFwJcyNNk56BSX3xek3yXSNKz    Finalized
+withdraw_A_rest_700              5hVUqSayeMgkauCjvnHEs9tn7q8Y391erYNfQNbVWG26exwiDEpQEeU4nGiXAxBF8Yd8wmgSRoi4HLM8RMCctxKh   Finalized
+
+== solana confirm -v 2C6R4rKtfuiqaUp8wMv2krbDN57TSFwFfoJMB1iqTKCrtQbSWx3tQxqPjKw83AjLB5PxVvNy8yUQQ9CJgKxNZnR
+RPC URL: http://127.0.0.1:8999
+Default Signer Path: /Users/valentin/solana-builders-3/keys/main.json
+Commitment: confirmed
+
+Transaction executed in slot 2733:
+  Block Time: 2026-11-17T22:57:00+05:00
+  Version: legacy
+  Recent Blockhash: Bjk2QTNvU1rVon6MaKgWaUMNR3qdXQkBdYhS8Tsv6PRW
+  Signature 0: 2C6R4rKtfuiqaUp8wMv2krbDN57TSFwFfoJMB1iqTKCrtQbSWx3tQxqPjKw83AjLB5PxVvNy8yUQQ9CJgKxNZnR
+  Account 0: srw- DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (fee payer)
+  Account 1: -rw- 5VVNa8i7pZkpKmgNdZp21cgBjeSM84XWap8ibWVsXtfV
+  Account 2: -rw- EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+  Account 3: -rw- HDSiGtVfcKtdKzcod79zm2gpuALLYymhXFmz122Nhfzw
+  Account 4: -r-x BPFLoaderUpgradeab1e11111111111111111111111
+  Account 5: -r-- SysvarC1ock11111111111111111111111111111111
+  Account 6: -r-- SysvarRent111111111111111111111111111111111
+  Instruction 0
+    Program:   BPFLoaderUpgradeab1e11111111111111111111111 (4)
+    Account 0: 5VVNa8i7pZkpKmgNdZp21cgBjeSM84XWap8ibWVsXtfV (1)
+    Account 1: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs (2)
+    Account 2: HDSiGtVfcKtdKzcod79zm2gpuALLYymhXFmz122Nhfzw (3)
+    Account 3: DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (0)
+    Account 4: SysvarRent111111111111111111111111111111111 (6)
+    Account 5: SysvarC1ock11111111111111111111111111111111 (5)
+    Account 6: DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (0)
+    Data: [3, 0, 0, 0]
+  Status: Ok
+    Fee: ◎0.000005
+    Account 0 balance: ◎500000095.12301147 -> ◎500000096.953020096
+    Account 1 balance: ◎1.83001368
+    Account 2 balance: ◎0.00114144
+    Account 3 balance: ◎1.83001368 -> ◎0
+    Account 4 balance: ◎0.000000001
+    Account 5 balance: ◎0.00116928
+    Account 6 balance: ◎0.0010092
+  Compute Units Consumed: 2370
+  Log Messages:
+    Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]
+    Upgraded program EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+    Program BPFLoaderUpgradeab1e11111111111111111111111 success
+
+Finalized
