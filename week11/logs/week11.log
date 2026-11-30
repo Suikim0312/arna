@@ -1,0 +1,77 @@
+# week 11 — Raydium CLMM create_pool (client)
+# NETWORK: LOCALNET (solana-test-validator, RPC http://127.0.0.1:8999) — НЕ devnet
+# program: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+# generated: 2026-11-17T17:59:29Z
+
+== raw output: logs/week11-run.txt
+
+=== week 11: Raydium CLMM create_pool [localnet]
+  CLMM program                   DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH
+  AmmConfig                      CD4aJtX11cqTCAc83nxSPkkh5JW2yjD6uwHeovjqQ1qu
+  config tick_spacing / fee      60 / 2500 (1e-6)
+  SIG mintTo 10M xSWDbY          3supJzrpsHsSHGUkEza6FQkUd3zhWfisywThmrKFnfENaQTxNkj2BQuqJqSD7AvXMi2vDDqzAHxSQRerNmbFDjoz
+  SIG mintTo 10M CjDwnU          2dLWDAGn5LdUzuVLYQcBuLWGVrLDNCnFar3h93RjjQWHNfWzdQ5oNdKu1ZgEaZQuANQdYxkPuynbM4HHYmtTcqu3
+  token_mint_0                   xSWDbY2Masjrq48Zrtv6YyBr3NjmKnyrfnTeYp7q2eK
+  token_mint_1                   CjDwnUbLsBJVD4K251rQ8v9GpLMqcJ6efhQmLRXTgszT
+  SIG create_pool                5RJ9aRzM7vXsPrTn2Fxh5ksVjX7fmfqRLpaw6QRCBjVob2jeiGGRiPNYFs3zFN7cri3QdAv8SVEdMmmZ7g5F6xwo
+    | Program DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH invoke [1]
+    | Program log: Instruction: CreatePool
+    | Program log: Instruction: GetAccountDataSize
+    | Program log: Instruction: InitializeImmutableOwner
+    | Program log: Please upgrade to SPL Token 2022 for immutable owner support
+    | Program log: Instruction: InitializeAccount3
+    | Program log: Instruction: GetAccountDataSize
+    | Program log: Instruction: InitializeImmutableOwner
+    | Program log: Please upgrade to SPL Token 2022 for immutable owner support
+    | Program log: Instruction: InitializeAccount3
+    | Program data: GV5LL3BjNT8OM8gb07/D9R5QJ2PAbk3+sSOzNArCxVi0i5LjxLsWGK5Bliz2dC3He0Y27ySEU/VHZnPkRLqOixFaiXoumDYEPADhMvgQ6wPpdF+2USyFe5fxm0Dk1FwpBaucs1uMKTz/B9DnEpJA4Yg5AQAAAAAAAADWDwAACRZQqcXxkEtC5Kmvznm6DfoTVF/nZdH0MgKJjShIh7Cz+YSdoIJsjdAIs1EF9WPieiA39Yv9P54635JJeMvkMQ==
+    | Program DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH consumed 68143 of 200000 compute units
+    | Program DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH success
+  pool id                        GA5owJW7PxQvqyPPCZCXTv6UBzuA6fuE3U2qGMXw9H4z
+  tick_spacing                   60
+  sqrt_price_x64 (sent)          22592555198148962256
+  sqrt_price_x64 (on-chain)      22592555198148962256
+  price token1/token0            1.499999
+  tick_current                   4054
+  liquidity                      0
+  vault_0 / vault_1              cUQUwrjuWScyfaVGLigmzxSJcPV1XbAXvNyAJwm4x6T / D7YesPbDDYA2A1Pxy2ZS1aonekayUsfyZmVZnQ3Wyche
+
+== solana confirm (every SIG)
+mintTo_10M_xSWDbY                3supJzrpsHsSHGUkEza6FQkUd3zhWfisywThmrKFnfENaQTxNkj2BQuqJqSD7AvXMi2vDDqzAHxSQRerNmbFDjoz   Finalized
+mintTo_10M_CjDwnU                2dLWDAGn5LdUzuVLYQcBuLWGVrLDNCnFar3h93RjjQWHNfWzdQ5oNdKu1ZgEaZQuANQdYxkPuynbM4HHYmtTcqu3   Finalized
+create_pool                      5RJ9aRzM7vXsPrTn2Fxh5ksVjX7fmfqRLpaw6QRCBjVob2jeiGGRiPNYFs3zFN7cri3QdAv8SVEdMmmZ7g5F6xwo   Finalized
+
+== solana confirm -v 3supJzrpsHsSHGUkEza6FQkUd3zhWfisywThmrKFnfENaQTxNkj2BQuqJqSD7AvXMi2vDDqzAHxSQRerNmbFDjoz
+RPC URL: http://127.0.0.1:8999
+Default Signer Path: /Users/valentin/solana-builders-3/keys/main.json
+Commitment: confirmed
+
+Transaction executed in slot 3014:
+  Block Time: 2026-11-17T22:59:12+05:00
+  Version: legacy
+  Recent Blockhash: GZDDBZASDdm3qtCPrKgBTCFMm9bHdSVrE17XTEC7xGT7
+  Signature 0: 3supJzrpsHsSHGUkEza6FQkUd3zhWfisywThmrKFnfENaQTxNkj2BQuqJqSD7AvXMi2vDDqzAHxSQRerNmbFDjoz
+  Account 0: srw- DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (fee payer)
+  Account 1: -rw- 81Nn5vGwA2K9Eyo9CJgFCGiQ6bQJo6dpPmAoDCvMpTdS
+  Account 2: -rw- xSWDbY2Masjrq48Zrtv6YyBr3NjmKnyrfnTeYp7q2eK
+  Account 3: -r-x TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA
+  Instruction 0
+    Program:   TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA (3)
+    Account 0: xSWDbY2Masjrq48Zrtv6YyBr3NjmKnyrfnTeYp7q2eK (2)
+    Account 1: 81Nn5vGwA2K9Eyo9CJgFCGiQ6bQJo6dpPmAoDCvMpTdS (1)
+    Account 2: DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (0)
+    Data: [7, 0, 160, 114, 78, 24, 9, 0, 0]
+  Status: Ok
+    Fee: ◎0.000005
+    Account 0 balance: ◎500000096.918249786 -> ◎500000096.918244779
+    Account 1 balance: ◎0.00203928
+    Account 2 balance: ◎0.0014616
+    Account 3 balance: ◎0.9290208
+  Compute Units Consumed: 4491
+  Log Messages:
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]
+    Program log: Instruction: MintTo
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4491 of 200000 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+
+Finalized

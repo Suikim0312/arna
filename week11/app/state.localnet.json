@@ -1,0 +1,10 @@
+{
+  "network": "localnet",
+  "mint0": "xSWDbY2Masjrq48Zrtv6YyBr3NjmKnyrfnTeYp7q2eK",
+  "mint1": "CjDwnUbLsBJVD4K251rQ8v9GpLMqcJ6efhQmLRXTgszT",
+  "pool": "GA5owJW7PxQvqyPPCZCXTv6UBzuA6fuE3U2qGMXw9H4z",
+  "ammConfig": "CD4aJtX11cqTCAc83nxSPkkh5JW2yjD6uwHeovjqQ1qu",
+  "tickSpacing": "60",
+  "sqrtPriceX64Initial": "22592555198148962256",
+  "createPoolSig": "5RJ9aRzM7vXsPrTn2Fxh5ksVjX7fmfqRLpaw6QRCBjVob2jeiGGRiPNYFs3zFN7cri3QdAv8SVEdMmmZ7g5F6xwo"
+}

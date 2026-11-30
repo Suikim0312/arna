@@ -1,0 +1,263 @@
+# week 13 — CLMM position from vault funds (CPI open_position_with_token22_nft)
+# NETWORK: LOCALNET (solana-test-validator, RPC http://127.0.0.1:8999) — НЕ devnet
+# program: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+# generated: 2026-11-17T18:04:39Z
+
+== raw output: logs/week13-deploy.txt
+Program Id: EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+
+      SIG program_upgrade_clmm_position   5duGNPmbc32Tx5xNxF3K9jy2gQoZ8DKmuMKdoR8jYYciufevhxFgKQCuUrFYb4JAtxCUYkqgMN8dtMbXTggscnEB
+
+
+== raw output: logs/week13-run.txt
+
+=== week 13: CLMM position from vault funds (CPI) [localnet]
+  program                        EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+  vault (underlying = pool token0) 8jPfeBgZp37qthYZVMt6WcgcJVPSKBXEj1FqVz53wbcT
+  position_owner PDA             Ex6251wzZup2RJnx4cwtaTgwZ9oP3p7WSpctRWTUFrZN
+  SIG initialize_vault(mint0)    zB1V5EjRkB6JZ7QeCwCKjHSyLtAmJz94uhLs7nYKsKgXPFkfpjBGToXc4nrPB6DHAD5bUXG3CePMjttU3dX41d2
+  SIG deposit_10000_token0       3jpr3qm4YqPGkAUxWFJfyVUyfejALS4QXknvAtKkfsqw41QRRfZDzsJjihiKAhQKdkpjcMeSA73U1DcaQQhbESYP
+  vault ATA token0 before        10000000000
+  pool tick_current / spacing    4050 / 60
+  range                          [4200, 6000] (above price -> only token0)
+  liquidity (client calc)        57336634983
+  amount0_max                    4040000000
+  open_position by stranger      rejected: Unauthorized
+  SIG open_position_vault_cpi    z97mpigMy6J2y8kJghGzGLHATAuZwVhVJJUGtQJ4vR7CAW2azimU6LuzaAdp7xCLxZUAoUGo6z9neBZdPJ1akD1
+    | Program EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs invoke [1]
+    | Program log: Instruction: OpenPosition
+    | Program log: Instruction: TransferChecked
+    | Program DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH invoke [2]
+    | Program log: Instruction: OpenPositionWithToken22Nft
+    | Program log: Instruction: TransferChecked
+    | Program DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH consumed 92846 of 702261 compute units
+    | Program DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH success
+    | Program log: Instruction: TransferChecked
+    | Program log: open_position: nft=DUkW5N6zM3MLaTSpPdPKNyBswiY1UqbTi1rgb1L8ScqT ticks=[4200, 6000] liquidity=57336634983 amount0_deployed=3999999994 returned=40000006
+    | Program EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs consumed 204442 of 799850 compute units
+    | Program EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs success
+  vault ATA token0 after         6000000006
+  VaultPosition PDA              tGfJv9HzWyzToEgZQFw6zLxYr9dKRKbDrP69xPFmTFc
+  position NFT (Token-2022)      DUkW5N6zM3MLaTSpPdPKNyBswiY1UqbTi1rgb1L8ScqT
+  NFT balance of position_owner  1
+  vault_position.amount0_deployed 3999999994
+  vault_position.liquidity       57336634983
+  raydium personal_position      ticks [4200, 6000] liquidity 57336634983
+  pool liquidity (active range only) 2045593816205
+  vault.total_deposited (accounting) 10000000000
+
+== solana confirm (every SIG)
+program_upgrade_clmm_position    5duGNPmbc32Tx5xNxF3K9jy2gQoZ8DKmuMKdoR8jYYciufevhxFgKQCuUrFYb4JAtxCUYkqgMN8dtMbXTggscnEB   Finalized
+initialize_vault(mint0)          zB1V5EjRkB6JZ7QeCwCKjHSyLtAmJz94uhLs7nYKsKgXPFkfpjBGToXc4nrPB6DHAD5bUXG3CePMjttU3dX41d2    Confirmed
+deposit_10000_token0             3jpr3qm4YqPGkAUxWFJfyVUyfejALS4QXknvAtKkfsqw41QRRfZDzsJjihiKAhQKdkpjcMeSA73U1DcaQQhbESYP   Confirmed
+open_position_vault_cpi          z97mpigMy6J2y8kJghGzGLHATAuZwVhVJJUGtQJ4vR7CAW2azimU6LuzaAdp7xCLxZUAoUGo6z9neBZdPJ1akD1    Confirmed
+
+== solana confirm -v z97mpigMy6J2y8kJghGzGLHATAuZwVhVJJUGtQJ4vR7CAW2azimU6LuzaAdp7xCLxZUAoUGo6z9neBZdPJ1akD1
+RPC URL: http://127.0.0.1:8999
+Default Signer Path: /Users/valentin/solana-builders-3/keys/main.json
+Commitment: confirmed
+
+Transaction executed in slot 3682:
+  Block Time: 2026-11-17T23:04:29+05:00
+  Version: legacy
+  Recent Blockhash: 6NPEFszJJvqJhwWgvJ2LGkcb95zPjQYs2Kp8m1DKoWnS
+  Signature 0: z97mpigMy6J2y8kJghGzGLHATAuZwVhVJJUGtQJ4vR7CAW2azimU6LuzaAdp7xCLxZUAoUGo6z9neBZdPJ1akD1
+  Signature 1: 49JZahprvB5yRe6R3dTDkiWEE639kZkz23bLZ3zGcxxNdq8SvJZvk3ZpDfefmWuxhUooutgDbyT7P3rr8eQPfJAr
+  Account 0: srw- DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (fee payer)
+  Account 1: srw- DUkW5N6zM3MLaTSpPdPKNyBswiY1UqbTi1rgb1L8ScqT
+  Account 2: -rw- 2EmYqiMopyYSwF3wH9S9547GiqbJL1AoeXyAyw1kb23z
+  Account 3: -rw- 2rHzNCxsXUVJ5kJ4ozVVspt7A7WRCNH1cwQk8fVLWDvs
+  Account 4: -rw- 6XxabU1t5SKHoKFjWzX9W2wJGb4zSVkB8how9hdMJ5id
+  Account 5: -rw- 7jiXdiLEy3aHrM7BQj2CqGGwZXXq74nEinPgTMovUsmX
+  Account 6: -rw- 8jPfeBgZp37qthYZVMt6WcgcJVPSKBXEj1FqVz53wbcT
+  Account 7: -rw- cUQUwrjuWScyfaVGLigmzxSJcPV1XbAXvNyAJwm4x6T
+  Account 8: -rw- D7YesPbDDYA2A1Pxy2ZS1aonekayUsfyZmVZnQ3Wyche
+  Account 9: -rw- DeXkFKfyGDtDEdSZkDjoskCekSx3XmDy59AKHAv59gDX
+  Account 10: -rw- ELDkjKpMe3sGKgCT9rfNLPMpbUuygweebC9ZkDXfvD9V
+  Account 11: -rw- Ex6251wzZup2RJnx4cwtaTgwZ9oP3p7WSpctRWTUFrZN
+  Account 12: -rw- GA5owJW7PxQvqyPPCZCXTv6UBzuA6fuE3U2qGMXw9H4z
+  Account 13: -rw- tGfJv9HzWyzToEgZQFw6zLxYr9dKRKbDrP69xPFmTFc
+  Account 14: -r-- 11111111111111111111111111111111
+  Account 15: -r-- 7qbTPds3rKpz7PDdKukq3mSnFFkcM41wpqpK1CGFbwrM
+  Account 16: -r-- ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL
+  Account 17: -r-- CjDwnUbLsBJVD4K251rQ8v9GpLMqcJ6efhQmLRXTgszT
+  Account 18: -r-x ComputeBudget111111111111111111111111111111
+  Account 19: -r-- DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH
+  Account 20: -r-x EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs
+  Account 21: -r-- SysvarRent111111111111111111111111111111111
+  Account 22: -r-- TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA
+  Account 23: -r-- TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb
+  Account 24: -r-- xSWDbY2Masjrq48Zrtv6YyBr3NjmKnyrfnTeYp7q2eK
+  Instruction 0
+    Program:   ComputeBudget111111111111111111111111111111 (18)
+    Data: [2, 0, 53, 12, 0]
+  Instruction 1
+    Program:   EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs (20)
+    Account 0: DC7FBKSEfAxreHVcbPLK3gMYp16Z8Dt3epq4CP1dz8Jc (0)
+    Account 1: 8jPfeBgZp37qthYZVMt6WcgcJVPSKBXEj1FqVz53wbcT (6)
+    Account 2: xSWDbY2Masjrq48Zrtv6YyBr3NjmKnyrfnTeYp7q2eK (24)
+    Account 3: CjDwnUbLsBJVD4K251rQ8v9GpLMqcJ6efhQmLRXTgszT (17)
+    Account 4: 2EmYqiMopyYSwF3wH9S9547GiqbJL1AoeXyAyw1kb23z (2)
+    Account 5: Ex6251wzZup2RJnx4cwtaTgwZ9oP3p7WSpctRWTUFrZN (11)
+    Account 6: ELDkjKpMe3sGKgCT9rfNLPMpbUuygweebC9ZkDXfvD9V (10)
+    Account 7: 7jiXdiLEy3aHrM7BQj2CqGGwZXXq74nEinPgTMovUsmX (5)
+    Account 8: tGfJv9HzWyzToEgZQFw6zLxYr9dKRKbDrP69xPFmTFc (13)
+    Account 9: DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH (19)
+    Account 10: DUkW5N6zM3MLaTSpPdPKNyBswiY1UqbTi1rgb1L8ScqT (1)
+    Account 11: 2rHzNCxsXUVJ5kJ4ozVVspt7A7WRCNH1cwQk8fVLWDvs (3)
+    Account 12: GA5owJW7PxQvqyPPCZCXTv6UBzuA6fuE3U2qGMXw9H4z (12)
+    Account 13: 7qbTPds3rKpz7PDdKukq3mSnFFkcM41wpqpK1CGFbwrM (15)
+    Account 14: 6XxabU1t5SKHoKFjWzX9W2wJGb4zSVkB8how9hdMJ5id (4)
+    Account 15: 6XxabU1t5SKHoKFjWzX9W2wJGb4zSVkB8how9hdMJ5id (4)
+    Account 16: DeXkFKfyGDtDEdSZkDjoskCekSx3XmDy59AKHAv59gDX (9)
+    Account 17: cUQUwrjuWScyfaVGLigmzxSJcPV1XbAXvNyAJwm4x6T (7)
+    Account 18: D7YesPbDDYA2A1Pxy2ZS1aonekayUsfyZmVZnQ3Wyche (8)
+    Account 19: SysvarRent111111111111111111111111111111111 (21)
+    Account 20: 11111111111111111111111111111111 (14)
+    Account 21: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA (22)
+    Account 22: ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL (16)
+    Account 23: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb (23)
+    Data: [135, 128, 47, 77, 15, 152, 240, 49, 104, 16, 0, 0, 112, 23, 0, 0, 16, 14, 0, 0, 16, 14, 0, 0, 103, 158, 135, 89, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 130, 205, 240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 240, 250, 2, 0, 0, 0, 0]
+  Status: Ok
+    Fee: ◎0.00001
+    Account 0 balance: ◎500000095.737925529 -> ◎500000095.68199259
+    Account 1 balance: ◎0 -> ◎0.0022968
+    Account 2 balance: ◎0.00203928
+    Account 3 balance: ◎0 -> ◎0.00207408
+    Account 4 balance: ◎0.07216128
+    Account 5 balance: ◎0 -> ◎0.00203928
+    Account 6 balance: ◎0.00168432
+    Account 7 balance: ◎0.00203928
+    Account 8 balance: ◎0.00203928
+    Account 9 balance: ◎0 -> ◎0.00284664
+    Account 10 balance: ◎0 -> ◎0.00203928
+    Account 11 balance: ◎0 -> ◎0.04278248
+    Account 12 balance: ◎0.01163712
+    Account 13 balance: ◎0 -> ◎0.0018444
+    Account 14 balance: ◎0.000000001
+    Account 15 balance: ◎0
+    Account 16 balance: ◎0.7319136
+    Account 17 balance: ◎0.0014616
+    Account 18 balance: ◎0.000000001
+    Account 19 balance: ◎0.70214144
+    Account 20 balance: ◎0.00114144
+    Account 21 balance: ◎0.0010092
+    Account 22 balance: ◎0.9290208
+    Account 23 balance: ◎0.00114144
+    Account 24 balance: ◎0.0014616
+  Compute Units Consumed: 204592
+  Log Messages:
+    Program ComputeBudget111111111111111111111111111111 invoke [1]
+    Program ComputeBudget111111111111111111111111111111 success
+    Program EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs invoke [1]
+    Program log: Instruction: OpenPosition
+    Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]
+    Program log: Create
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]
+    Program log: Instruction: GetAccountDataSize
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 1595 of 779023 compute units
+    Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program log: Initialize the associated token account
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]
+    Program log: Instruction: InitializeImmutableOwner
+    Program log: Please upgrade to SPL Token 2022 for immutable owner support
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 1405 of 772518 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]
+    Program log: Instruction: InitializeAccount3
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4214 of 768687 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 21775 of 785944 compute units
+    Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success
+    Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]
+    Program log: Create
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]
+    Program log: Instruction: GetAccountDataSize
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 1595 of 750433 compute units
+    Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program log: Initialize the associated token account
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]
+    Program log: Instruction: InitializeImmutableOwner
+    Program log: Please upgrade to SPL Token 2022 for immutable owner support
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 1405 of 743928 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]
+    Program log: Instruction: InitializeAccount3
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4214 of 740097 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 20275 of 755854 compute units
+    Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: TransferChecked
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 6174 of 717490 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program 11111111111111111111111111111111 invoke [2]
+    Program 11111111111111111111111111111111 success
+    Program DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH invoke [2]
+    Program log: Instruction: OpenPositionWithToken22Nft
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program 11111111111111111111111111111111 invoke [3]
+    Program 11111111111111111111111111111111 success
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [3]
+    Program log: Instruction: InitializeMintCloseAuthority
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 888 of 674362 compute units
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [3]
+    Program log: Instruction: InitializeMint2
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 1700 of 672064 compute units
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success
+    Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [3]
+    Program log: Create
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [4]
+    Program log: Instruction: GetAccountDataSize
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 1380 of 655571 compute units
+    Program return: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb qgAAAAAAAAA=
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success
+    Program 11111111111111111111111111111111 invoke [4]
+    Program 11111111111111111111111111111111 success
+    Program log: Initialize the associated token account
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [4]
+    Program log: Instruction: InitializeImmutableOwner
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 674 of 649369 compute units
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [4]
+    Program log: Instruction: InitializeAccount3
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 1855 of 646361 compute units
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success
+    Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 19603 of 663826 compute units
+    Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success
+    Program data: 7XCU5jlUtKKNjORG3AEAAAAAAAAAAAAAAnZtxwLueDkBAAAAAAAAANIPAAD6J2vuAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]
+    Program log: Instruction: TransferChecked
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 6174 of 626740 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program data: fvCvzp5YmWvhMvgQ6wPpdF+2USyFe5fxm0Dk1FwpBaucs1uMKTz/B9IPAABoEAAAcBcAAI2M5EbcAQAAAAAAAAAAAACNjORG3AEAAAAAAAAAAAAA
+    Program data: ZB5X+cTfms7hMvgQ6wPpdF+2USyFe5fxm0Dk1FwpBaucs1uMKTz/B89EjIUC5K7J0KFDehR5dF+b2PLUrmWHeYlb68mUNFKZz0SMhQLkrsnQoUN6FHl0X5vY8tSuZYd5iVvryZQ0UploEAAAcBcAAGeeh1kNAAAAAAAAAAAAAAD6J2vuAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [3]
+    Program log: Instruction: MintTo
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 1480 of 615722 compute units
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [3]
+    Program log: Instruction: SetAuthority
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 958 of 612619 compute units
+    Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success
+    Program DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH consumed 92846 of 702261 compute units
+    Program DRayAUgENGQBKVaX8owNhgzkEDyoHTGVEGHVJT1E9pfH success
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]
+    Program log: Instruction: TransferChecked
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 6174 of 607271 compute units
+    Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success
+    Program log: open_position: nft=DUkW5N6zM3MLaTSpPdPKNyBswiY1UqbTi1rgb1L8ScqT ticks=[4200, 6000] liquidity=57336634983 amount0_deployed=3999999994 returned=40000006
+    Program EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs consumed 204442 of 799850 compute units
+    Program EsjwBzqe7YMKGosqsccw1Fo6c3a8Cn9qo7SWV2XQ9Ygs success
+
+Confirmed
